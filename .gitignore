@@ -1,0 +1,10 @@
+# Dataset
+dataset.json
+
+# Compiled binaries
+bin/
+*.out
+*.exe
+
+# Text outputs
+c_elaborate_output*.txt
