@@ -2,13 +2,32 @@
 
 In this project, I developed several CUDA and OpenMP programs to analyze a 1.9 GB dataset of Amazon Movies & TV Reviews (approximately 1.7 million records). This was completed as part of my Parallel Computing course (CS F422). My main objective was to implement and compare various parallelization strategies to optimize execution time across both GPU and CPU architectures.
 
+---
+
 ## Project Structure
 
-- `code/cuda_toprated.cu`: A baseline CUDA implementation that calculates the top 10 rated movies. It assigns one thread per review and uses global `atomicAdd` for reductions.
-- `code/cuda_toprated_optimized.cu`: An optimized version of the baseline. To improve performance, I reorganized the memory layout from Array of Structures (AoS) to Structure of Arrays (SoA) for coalesced memory access. I also implemented shared memory caching and used warp-level shuffle primitives (`__shfl_down_sync`) to minimize atomic collisions. This version achieves a **5.6x kernel speedup** over the baseline.
-- `code/cuda_reviewanalysis.cu`: A GPU-based sentiment analyzer. I loaded a custom sentiment lexicon into CUDA constant memory and implemented an FNV-1a hash table for rapid, device-side word lookups.
-- `code/c_elaborate.c`: A sequential C program designed to identify "elaborate" reviewers (users who frequently write lengthy reviews). It uses a custom djb2 linear-probing hash table to manage reviewer statistics.
-- `code/c_elaborate_openmp.c`: The OpenMP-parallelized version of the elaborate reviewer search. I used dynamic scheduling and `#pragma omp critical` sections to ensure thread-safe updates to the hash table. This implementation scales well, achieving up to a **10.2x speedup** on 16 threads.
+### Top Rated Movies
+
+**`code/cuda_toprated.cu`**  
+A baseline CUDA implementation that calculates the top 10 rated movies. It assigns one thread per review and uses global `atomicAdd` for reductions.
+
+**`code/cuda_toprated_optimized.cu`**  
+An optimized version of the baseline. To improve performance, I reorganized the memory layout from Array of Structures (AoS) to Structure of Arrays (SoA) for coalesced memory access. I also implemented shared memory caching and used warp-level shuffle primitives (`__shfl_down_sync`) to minimize atomic collisions. This version achieves a **5.6x kernel speedup** over the baseline.
+
+### Sentiment Analysis
+
+**`code/cuda_reviewanalysis.cu`**  
+A GPU-based sentiment analyzer. I loaded a custom sentiment lexicon into CUDA constant memory and implemented an FNV-1a hash table for rapid, device-side word lookups.
+
+### Elaborate Reviewers
+
+**`code/c_elaborate.c`**  
+A sequential C program designed to identify "elaborate" reviewers (users who frequently write lengthy reviews). It uses a custom djb2 linear-probing hash table to manage reviewer statistics.
+
+**`code/c_elaborate_openmp.c`**  
+The OpenMP-parallelized version of the elaborate reviewer search. I used dynamic scheduling and `#pragma omp critical` sections to ensure thread-safe updates to the hash table. This implementation scales well, achieving up to a **10.2x speedup** on 16 threads.
+
+---
 
 ## Prerequisites
 
